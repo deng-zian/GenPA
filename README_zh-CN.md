@@ -125,12 +125,14 @@ GENPA_EVAL_OUTPUT="$PWD/outputs/libero-one-episode" bash scripts/libero/evaluate
 ## 引用
 
 ```bibtex
-@inproceedings{deng2027genpa,
+@misc{deng2026genpa,
   title = {{GenPA}: Image Generators as Efficient Robot Policies},
   author = {Deng, Zian and Zhang, Tianyi and Zheng, Zilong and Liu, Ziyu
             and Zhang, Tao and Lyu, Yao and Li, Shengbo Eben},
-  booktitle = {The Fifteenth International Conference on Learning Representations},
-  year = {2027},
+  year = {2026},
+  eprint = {2611.27446},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
   url = {https://arxiv.org/abs/2611.27446}
 }
 ```
