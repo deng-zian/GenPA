@@ -1,5 +1,7 @@
 # GenPA: Image Generators as Efficient Robot Policies
 
+**ICLR 2027**
+
 Zian Deng, Tianyi Zhang, Zilong Zheng, Ziyu Liu, Tao Zhang, Yao Lyu, Shengbo Eben Li
 
 [![English](docs/assets/badges/english.svg)](./README.md)
@@ -11,14 +13,11 @@ Zian Deng, Tianyi Zhang, Zilong Zheng, Ziyu Liu, Tao Zhang, Yao Lyu, Shengbo Ebe
 [![Hugging Face LIBERO 数据集](docs/assets/badges/dataset.svg)](https://huggingface.co/datasets/Deduktive/GenPA-LIBERO)
 [![引用 BibTeX](docs/assets/badges/cite.svg)](#引用)
 
-GenPA 将预训练图像生成模型 FLUX.2 [klein] base 4B 用于机器人控制。输入 RGB 图像、语言指令和机器人状态，策略一次前向计算即可预测连续 16 步动作。动作回归和视觉监督共用同一个主干，因此可以在固定策略架构下，比较深度、分割和未来帧预测等训练目标。[策略架构](docs/ARCHITECTURE.md)
+GenPA 将预训练图像生成模型 FLUX.2 [klein] base 4B 用于机器人控制。输入 RGB 图像、语言指令和机器人状态后，策略只需一次前向计算就能预测连续 16 步动作。我们在相同的策略架构下比较了深度、分割和未来帧预测等训练目标。
 
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/assets/visual-supervision-mobile.png">
-  <img src="docs/assets/visual-supervision.png" alt="同一帧 LIBERO 观测及其七种视觉目标：深度、表面法线、三维坐标图、语义分割、任务指代、未来 RGB 和未来深度。">
-</picture>
+![GenPA 架构图，左侧为动作预测分支及动作适配器，右侧为视觉监督分支及其训练目标。](docs/assets/architecture.png)
 
-*同一条 LIBERO 演示中的七种视觉监督。当前场景的目标与输入 RGB 取自同一帧，未来 RGB 和深度取自向后数 16 个保留动作步的帧。* [查看两个相机视角](https://deng-zian.github.io/GenPA-website/#visual-targets)
+*训练时，动作回归与视觉监督共同优化 FLUX.2 主干，推理时只运行左侧的动作预测分支。* [策略架构](docs/ARCHITECTURE.md)
 
 ## 实验结果
 
@@ -89,6 +88,13 @@ hf download Deduktive/GenPA-LIBERO --repo-type dataset \
 
 **查看七种视觉目标**可以从 [1.70 MiB 的样本](https://huggingface.co/datasets/Deduktive/GenPA-LIBERO/resolve/main/samples/libero_spatial.npz?download=true) 入手，在 CPU 上即可查看两个相机视角的深度、表面法线、三维坐标图、语义分割、任务指代（grounding）、未来 RGB 和未来深度。要自己构造这些目标，可以从 40 个任务归档（共 2,000 条演示）中任选一个，运行[单任务读取示例](docs/DATA.md#visual-supervision)。
 
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/visual-supervision-mobile.png">
+  <img src="docs/assets/visual-supervision.png" alt="同一帧 LIBERO 观测及其七种视觉目标：深度、表面法线、三维坐标图、语义分割、任务指代、未来 RGB 和未来深度。">
+</picture>
+
+*同一条 LIBERO 演示中的七种视觉监督。当前场景的目标与输入 RGB 取自同一帧，未来 RGB 和深度取自向后数 16 个保留动作步的帧。* [查看两个相机视角](https://deng-zian.github.io/GenPA-website/#visual-targets)
+
 **训练 RoboTwin 2.0** 使用 [Flex-π RGB-D 演示数据](https://huggingface.co/datasets/flex-pi/robotwin_3d)。[数据版本与准备命令](docs/DATA.md#robotwin-20)
 
 ## 训练
@@ -119,14 +125,12 @@ GENPA_EVAL_OUTPUT="$PWD/outputs/libero-one-episode" bash scripts/libero/evaluate
 ## 引用
 
 ```bibtex
-@misc{deng2026genpa,
+@inproceedings{deng2027genpa,
   title = {{GenPA}: Image Generators as Efficient Robot Policies},
   author = {Deng, Zian and Zhang, Tianyi and Zheng, Zilong and Liu, Ziyu
             and Zhang, Tao and Lyu, Yao and Li, Shengbo Eben},
-  year = {2026},
-  eprint = {2611.27446},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.RO},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year = {2027},
   url = {https://arxiv.org/abs/2611.27446}
 }
 ```

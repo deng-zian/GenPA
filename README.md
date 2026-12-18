@@ -1,5 +1,7 @@
 # GenPA: Image Generators as Efficient Robot Policies
 
+**ICLR 2027**
+
 Zian Deng, Tianyi Zhang, Zilong Zheng, Ziyu Liu, Tao Zhang, Yao Lyu, Shengbo Eben Li
 
 [![English](docs/assets/badges/english.svg)](./README.md)
@@ -11,14 +13,11 @@ Zian Deng, Tianyi Zhang, Zilong Zheng, Ziyu Liu, Tao Zhang, Yao Lyu, Shengbo Ebe
 [![LIBERO dataset on Hugging Face](docs/assets/badges/dataset.svg)](https://huggingface.co/datasets/Deduktive/GenPA-LIBERO)
 [![Cite GenPA with BibTeX](docs/assets/badges/cite.svg)](#citation)
 
-GenPA adapts a pretrained FLUX.2 [klein] base 4B image generator to predict 16 robot actions in one forward pass from RGB images, an instruction and robot state. A shared backbone for action regression and visual supervision lets us compare depth, segmentation and future prediction while holding the policy architecture fixed. [Policy architecture](docs/ARCHITECTURE.md)
+GenPA turns the pretrained FLUX.2 [klein] base 4B image generator into a robot policy. Given RGB images, a language instruction and the robot state, it predicts a 16-step action sequence in one forward pass. We compare depth, segmentation and future prediction as training targets while keeping the policy architecture fixed.
 
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/assets/visual-supervision-mobile.png">
-  <img src="docs/assets/visual-supervision.png" alt="One LIBERO camera observation alongside depth, surface normals, robot-frame pointmap, semantic segmentation, task grounding, future RGB and future depth.">
-</picture>
+![GenPA architecture showing the action adapter on the left and the visual supervision objective on the right.](docs/assets/architecture.png)
 
-*One LIBERO demonstration, seven visual targets. The RGB input and current-scene targets share a frame. Future RGB and depth are taken 16 retained action steps later. These targets supervise training.* [Explore both camera views](https://deng-zian.github.io/GenPA-website/#visual-targets)
+*Both branches update the shared FLUX.2 backbone during training, and only the action branch (left) runs at inference.* [Policy architecture](docs/ARCHITECTURE.md)
 
 ## Results
 
@@ -89,6 +88,13 @@ hf download Deduktive/GenPA-LIBERO --repo-type dataset \
 
 **To explore visual supervision**, open the [1.70 MiB sample](https://huggingface.co/datasets/Deduktive/GenPA-LIBERO/resolve/main/samples/libero_spatial.npz?download=true) on CPU. You can inspect depth, surface normals, pointmaps, segmentation, grounding, future RGB and future depth for both cameras. To construct these seven targets yourself, pick one of the 40 task archives (2,000 demonstrations in total) and follow the [one-task reader example](docs/DATA.md#visual-supervision).
 
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/visual-supervision-mobile.png">
+  <img src="docs/assets/visual-supervision.png" alt="One LIBERO camera observation alongside depth, surface normals, robot-frame pointmap, semantic segmentation, task grounding, future RGB and future depth.">
+</picture>
+
+*One LIBERO demonstration, seven visual targets. The RGB input and current-scene targets share a frame. Future RGB and depth are taken 16 retained action steps later. These targets supervise training.* [Explore both camera views](https://deng-zian.github.io/GenPA-website/#visual-targets)
+
 **For RoboTwin 2.0**, use the [Flex-π RGB-D demonstrations](https://huggingface.co/datasets/flex-pi/robotwin_3d) and the [pinned revision and preparation commands](docs/DATA.md#robotwin-20).
 
 ## Training
@@ -119,14 +125,12 @@ For the full benchmark, omit `--task-file` and `--trials` and choose a fresh out
 ## Citation
 
 ```bibtex
-@misc{deng2026genpa,
+@inproceedings{deng2027genpa,
   title = {{GenPA}: Image Generators as Efficient Robot Policies},
   author = {Deng, Zian and Zhang, Tianyi and Zheng, Zilong and Liu, Ziyu
             and Zhang, Tao and Lyu, Yao and Li, Shengbo Eben},
-  year = {2026},
-  eprint = {2611.27446},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.RO},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year = {2027},
   url = {https://arxiv.org/abs/2611.27446}
 }
 ```
